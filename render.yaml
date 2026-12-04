@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: smartprint-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT wsgi:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: AGENT_API_TOKEN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: MAX_FILE_MB
+        value: "10"
+      - key: MAX_PAGES
+        value: "100"
+      - key: MAX_COPIES
+        value: "50"
+      - key: MAX_PRINTED_PAGES
+        value: "500"
+      - key: FILE_RETENTION_HOURS
+        value: "24"

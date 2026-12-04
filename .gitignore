@@ -1,0 +1,13 @@
+.env
+.env.local
+backend/.env
+smartprint/.env
+smartprint/.env.local
+backend/data/
+backend/uploads/
+smartprint/node_modules/
+smartprint/dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
